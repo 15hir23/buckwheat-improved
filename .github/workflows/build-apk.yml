@@ -3,7 +3,7 @@ name: Build Debug APK
 on:
   push:
     branches: [ master, main ]
-  workflow_dispatch:   # lets you trigger it manually from GitHub
+  workflow_dispatch:
 
 jobs:
   build:
@@ -19,8 +19,8 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        run: yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
